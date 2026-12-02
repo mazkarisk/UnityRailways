@@ -35,6 +35,17 @@ public class CameraController : MonoBehaviour {
 	// Update is called once per frame
 	void Update() {
 
+		// 注視点となるオブジェクトが未設定なら自動設定を試みる。
+		if (lookAtObject == null) {
+			GameObject trainSystemObject = GameObject.Find("TrainSystem");
+			if (trainSystemObject != null) {
+				Bogie[] targetComponents = trainSystemObject.GetComponentsInChildren<Bogie>();
+				if (targetComponents != null && targetComponents.Length > 0) {
+					lookAtObject = targetComponents[0].gameObject;
+				}
+			}
+		}
+
 		// 移動
 		float inputX = (Input.GetKey(KeyCode.D) ? 1f : 0f) - (Input.GetKey(KeyCode.A) ? 1f : 0f);
 		float inputY = (Input.GetKey(KeyCode.E) ? 1f : 0f) - (Input.GetKey(KeyCode.Q) ? 1f : 0f);
